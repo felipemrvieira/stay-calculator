@@ -8,17 +8,17 @@ function RuleItem({
   description: string;
 }) {
   return (
-    <li className="rounded-xl border border-[#e5d8ca] bg-[#fffcf8] px-4 py-3">
-      <p className="text-sm font-semibold text-[#3a2d24]">{title}</p>
-      <p className="mt-1 text-sm text-[#715e4e]">{description}</p>
+    <li className="rounded-2xl border border-[#ededed] bg-[#fafafa] px-4 py-3">
+      <p className="text-sm font-semibold text-[#222222]">{title}</p>
+      <p className="mt-1 text-sm text-[#6a6a6a]">{description}</p>
     </li>
   );
 }
 
 export function TariffRulesCard() {
   return (
-    <section className="rounded-[1.75rem] border border-[#dccdbd] bg-[#fff9f2] p-6">
-      <h3 className="[font-family:var(--font-cormorant)] text-2xl font-semibold text-[#2f241c]">
+    <section className="animate-fade-in-up rounded-[1.6rem] border border-[#e9e9e9] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.05)]">
+      <h3 className="text-2xl font-semibold tracking-tight text-[#222222]">
         Regras aplicadas
       </h3>
 

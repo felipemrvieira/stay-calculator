@@ -11,6 +11,13 @@ export type BookingFormValues = {
 type BookingFormProps = {
   values: BookingFormValues;
   isLoading: boolean;
+  submitDisabled?: boolean;
+  nightsPreview: number | null;
+  fieldErrors: {
+    checkIn?: string;
+    checkOut?: string;
+    adults?: string;
+  };
   onChange: (nextValues: BookingFormValues) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 };
@@ -18,6 +25,9 @@ type BookingFormProps = {
 export function BookingForm({
   values,
   isLoading,
+  submitDisabled = false,
+  nightsPreview,
+  fieldErrors,
   onChange,
   onSubmit,
 }: BookingFormProps) {
@@ -32,21 +42,28 @@ export function BookingForm({
   }
 
   return (
-    <section className="rounded-[2rem] border border-[#d6c8b8] bg-[#fffaf2]/90 p-6 shadow-[0_16px_50px_-34px_rgba(43,24,10,0.8)] backdrop-blur-sm sm:p-8">
-      <div className="mb-6 space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8f7d6c]">
-          Reserva
-        </p>
-        <h2 className="[font-family:var(--font-cormorant)] text-3xl font-semibold text-[#2a1e17] sm:text-4xl">
-          Simule sua estadia
-        </h2>
+    <section className="animate-fade-in-up rounded-[1.6rem] border border-[#e9e9e9] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] sm:p-7">
+      <div className="mb-6 flex items-start justify-between gap-3">
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6a6a6a]">
+            Busca
+          </p>
+          <h2 className="text-2xl font-semibold tracking-tight text-[#222222] sm:text-3xl">
+            Simular estadia
+          </h2>
+        </div>
+        <span className="rounded-full bg-[#f2eefb] px-3 py-1 text-xs font-semibold text-[#7b61b5]">
+          instantâneo
+        </span>
       </div>
 
-      <form className="grid gap-5" onSubmit={onSubmit}>
-        <label className="grid gap-2">
-          <span className="text-sm font-semibold text-[#4f3f34]">Acomodação</span>
+      <form className="grid gap-4" onSubmit={onSubmit}>
+        <label className="grid gap-1.5">
+          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6a6a6a]">
+            Acomodação
+          </span>
           <select
-            className="h-12 rounded-xl border border-[#d9cdbc] bg-[#fffdf9] px-3 text-[#2f241c] outline-none transition-all focus:border-[#9d4b36] focus:ring-2 focus:ring-[#9d4b36]/20"
+            className="h-14 rounded-2xl border border-[#dddddd] bg-white px-4 text-sm font-medium text-[#222222] outline-none transition-all focus:border-[#222222] focus:ring-2 focus:ring-black/10"
             value={values.accommodationId}
             onChange={(event) =>
               updateField("accommodationId", event.target.value as AccommodationId)
@@ -60,35 +77,69 @@ export function BookingForm({
           </select>
         </label>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="grid gap-2">
-            <span className="text-sm font-semibold text-[#4f3f34]">Check-in</span>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5">
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6a6a6a]">
+              Check-in
+            </span>
             <input
-              className="h-12 rounded-xl border border-[#d9cdbc] bg-[#fffdf9] px-3 text-[#2f241c] outline-none transition-all focus:border-[#9d4b36] focus:ring-2 focus:ring-[#9d4b36]/20"
+              aria-invalid={Boolean(fieldErrors.checkIn)}
+              className={`h-14 rounded-2xl bg-white px-4 text-sm font-medium text-[#222222] outline-none transition-all focus:ring-2 ${
+                fieldErrors.checkIn
+                  ? "border border-[#ff6b6b] focus:border-[#ff6b6b] focus:ring-[#ff6b6b]/20"
+                  : "border border-[#dddddd] focus:border-[#222222] focus:ring-black/10"
+              }`}
+              required
               type="date"
               value={values.checkIn}
               onChange={(event) => updateField("checkIn", event.target.value)}
             />
+            {fieldErrors.checkIn && (
+              <span className="text-xs font-medium text-[#c13515]">
+                {fieldErrors.checkIn}
+              </span>
+            )}
           </label>
 
-          <label className="grid gap-2">
-            <span className="text-sm font-semibold text-[#4f3f34]">Check-out</span>
+          <label className="grid gap-1.5">
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6a6a6a]">
+              Check-out
+            </span>
             <input
-              className="h-12 rounded-xl border border-[#d9cdbc] bg-[#fffdf9] px-3 text-[#2f241c] outline-none transition-all focus:border-[#9d4b36] focus:ring-2 focus:ring-[#9d4b36]/20"
+              aria-invalid={Boolean(fieldErrors.checkOut)}
+              className={`h-14 rounded-2xl bg-white px-4 text-sm font-medium text-[#222222] outline-none transition-all focus:ring-2 ${
+                fieldErrors.checkOut
+                  ? "border border-[#ff6b6b] focus:border-[#ff6b6b] focus:ring-[#ff6b6b]/20"
+                  : "border border-[#dddddd] focus:border-[#222222] focus:ring-black/10"
+              }`}
+              min={values.checkIn || undefined}
+              required
               type="date"
               value={values.checkOut}
               onChange={(event) => updateField("checkOut", event.target.value)}
             />
+            {fieldErrors.checkOut && (
+              <span className="text-xs font-medium text-[#c13515]">
+                {fieldErrors.checkOut}
+              </span>
+            )}
           </label>
         </div>
 
-        <label className="grid gap-2">
-          <span className="text-sm font-semibold text-[#4f3f34]">
-            Número de adultos
+        <label className="grid gap-1.5">
+          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6a6a6a]">
+            Adultos
           </span>
           <input
-            className="h-12 rounded-xl border border-[#d9cdbc] bg-[#fffdf9] px-3 text-[#2f241c] outline-none transition-all focus:border-[#9d4b36] focus:ring-2 focus:ring-[#9d4b36]/20"
+            aria-invalid={Boolean(fieldErrors.adults)}
+            className={`h-14 rounded-2xl bg-white px-4 text-sm font-medium text-[#222222] outline-none transition-all focus:ring-2 ${
+              fieldErrors.adults
+                ? "border border-[#ff6b6b] focus:border-[#ff6b6b] focus:ring-[#ff6b6b]/20"
+                : "border border-[#dddddd] focus:border-[#222222] focus:ring-black/10"
+            }`}
             min={1}
+            required
+            step={1}
             type="number"
             value={values.adults}
             onChange={(event) => {
@@ -96,15 +147,26 @@ export function BookingForm({
               updateField("adults", Number.isNaN(parsedAdults) ? 0 : parsedAdults);
             }}
           />
+          {fieldErrors.adults && (
+            <span className="text-xs font-medium text-[#c13515]">
+              {fieldErrors.adults}
+            </span>
+          )}
         </label>
 
         <button
-          className="mt-2 h-12 rounded-xl bg-[#9d4b36] px-4 text-sm font-semibold tracking-[0.06em] text-[#fff8f3] transition-colors hover:bg-[#853d2b] disabled:cursor-not-allowed disabled:bg-[#cfb1a8]"
-          disabled={isLoading}
+          className="mt-2 h-14 rounded-2xl bg-[#7b61b5] px-5 text-sm font-semibold tracking-[0.02em] text-white transition-colors hover:bg-[#694fa3] disabled:cursor-not-allowed disabled:bg-[#d4caea]"
+          disabled={isLoading || submitDisabled}
           type="submit"
         >
           {isLoading ? "Calculando..." : "Calcular valor da estadia"}
         </button>
+
+        <p className="rounded-xl bg-[#f7f7f7] px-3 py-2 text-xs font-medium text-[#595959]">
+          {nightsPreview === null
+            ? "Selecione check-in e check-out para visualizar a duração da estadia."
+            : `Prévia: ${nightsPreview} noite(s) selecionada(s).`}
+        </p>
       </form>
     </section>
   );

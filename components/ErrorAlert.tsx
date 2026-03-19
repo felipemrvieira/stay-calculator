@@ -4,7 +4,7 @@ type ErrorAlertProps = {
 
 export function ErrorAlert({ message }: ErrorAlertProps) {
   return (
-    <section className="rounded-2xl border border-[#e3a7a2] bg-[#fff0ef] px-4 py-3 text-sm font-medium text-[#8e3430]">
+    <section className="animate-fade-in-up rounded-2xl border border-[#fecdca] bg-[#fef3f2] px-4 py-3 text-sm font-medium text-[#b42318]">
       {message}
     </section>
   );

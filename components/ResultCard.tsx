@@ -13,9 +13,9 @@ function formatCurrency(value: number): string {
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-2 border-b border-[#e9ddd0] py-2 text-sm last:border-none">
-      <span className="text-[#705d4f]">{label}</span>
-      <span className="text-right font-semibold text-[#34271f]">{value}</span>
+    <div className="flex items-center justify-between gap-2 border-b border-[#efefef] py-2.5 text-sm last:border-none">
+      <span className="text-[#6a6a6a]">{label}</span>
+      <span className="text-right font-semibold text-[#222222]">{value}</span>
     </div>
   );
 }
@@ -23,8 +23,8 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 export function ResultCard({ result }: ResultCardProps) {
   if (!result) {
     return (
-      <section className="rounded-[1.75rem] border border-dashed border-[#cdb8a4] bg-[#fffaf3] p-6 text-[#7b6657]">
-        <h3 className="[font-family:var(--font-cormorant)] text-2xl font-semibold text-[#3a2d24]">
+      <section className="animate-fade-in-up rounded-[1.6rem] border border-dashed border-[#dddddd] bg-white p-6 text-[#6a6a6a] shadow-[0_8px_30px_rgba(0,0,0,0.05)]">
+        <h3 className="text-2xl font-semibold tracking-tight text-[#222222]">
           Resultado da simulação
         </h3>
         <p className="mt-2 text-sm leading-relaxed">
@@ -36,12 +36,12 @@ export function ResultCard({ result }: ResultCardProps) {
   }
 
   return (
-    <section className="rounded-[1.75rem] border border-[#d8c9ba] bg-[#fffefb] p-6 shadow-[0_16px_48px_-36px_rgba(58,35,20,0.8)]">
+    <section className="animate-fade-in-up rounded-[1.6rem] border border-[#e9e9e9] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
       <div className="mb-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9a856f]">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6a6a6a]">
           Resultado
         </p>
-        <h3 className="[font-family:var(--font-cormorant)] text-3xl font-semibold text-[#2f241c]">
+        <h3 className="text-2xl font-semibold tracking-tight text-[#222222] sm:text-3xl">
           {result.accommodationName}
         </h3>
       </div>
@@ -65,13 +65,13 @@ export function ResultCard({ result }: ResultCardProps) {
         )}
       </div>
 
-      <div className="mt-5 rounded-xl bg-[#f5ede2] px-4 py-3">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#7c6757]">Total final</p>
-        <p className="text-2xl font-bold text-[#9d4b36]">
+      <div className="mt-5 rounded-2xl bg-[#f3eefb] px-4 py-3">
+        <p className="text-xs uppercase tracking-[0.14em] text-[#6a6a6a]">Total final</p>
+        <p className="text-2xl font-bold text-[#7b61b5]">
           {formatCurrency(result.total)}
         </p>
         {result.weekendNights > 0 && (
-          <p className="mt-1 text-xs text-[#6f5a4d]">
+          <p className="mt-1 text-xs text-[#6a6a6a]">
             {result.weekendNights} noite(s) com acréscimo de fim de semana.
           </p>
         )}

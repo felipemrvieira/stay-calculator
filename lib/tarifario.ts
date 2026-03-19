@@ -35,6 +35,7 @@ export type CalculateTarifarioInput = {
 };
 
 type TariffErrorCode =
+  | "INVALID_ACCOMMODATION"
   | "INVALID_DATE"
   | "INVALID_PERIOD"
   | "MINIMUM_NIGHTS"
@@ -100,7 +101,7 @@ export function calculateTarifario({
     return {
       ok: false,
       error: {
-        code: "INVALID_DATE",
+        code: "INVALID_ACCOMMODATION",
         message: "A acomodação selecionada é inválida.",
       },
     };
@@ -130,7 +131,7 @@ export function calculateTarifario({
     };
   }
 
-  const nights = Math.round(
+  const nights = Math.floor(
     (checkOutDate.getTime() - checkInDate.getTime()) / MS_IN_DAY,
   );
 
@@ -159,11 +160,12 @@ export function calculateTarifario({
 
   for (let offset = 0; offset < nights; offset += 1) {
     const currentDate = new Date(checkInDate.getTime() + offset * MS_IN_DAY);
-    const currentNightlyRate = isWeekend(currentDate)
+    const weekendNight = isWeekend(currentDate);
+    const currentNightlyRate = weekendNight
       ? accommodation.nightlyRate * 1.2
       : accommodation.nightlyRate;
 
-    if (isWeekend(currentDate)) {
+    if (weekendNight) {
       weekendNights += 1;
     }
 

@@ -1,36 +1,21 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import {
-  AccommodationId,
-  ACCOMMODATIONS,
-  CalculateTarifarioData,
-  calculateTarifario,
-} from "@/lib/tarifario";
+import { BookingForm, BookingFormValues } from "@/components/BookingForm";
+import { ErrorAlert } from "@/components/ErrorAlert";
+import { ResultCard } from "@/components/ResultCard";
+import { TariffRulesCard } from "@/components/TariffRulesCard";
+import { CalculateTarifarioData, calculateTarifario } from "@/lib/tarifario";
 
-type FormState = {
-  accommodationId: AccommodationId;
-  checkIn: string;
-  checkOut: string;
-  adults: number;
-};
-
-const INITIAL_FORM: FormState = {
+const INITIAL_FORM: BookingFormValues = {
   accommodationId: "suite-jardim",
   checkIn: "",
   checkOut: "",
   adults: 2,
 };
 
-function formatCurrency(value: number): string {
-  return new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(value);
-}
-
 export default function Home() {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [form, setForm] = useState<BookingFormValues>(INITIAL_FORM);
   const [result, setResult] = useState<CalculateTarifarioData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -54,118 +39,39 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-8 px-6 py-12">
-      <header className="space-y-2">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
-          Stay Calculator
-        </p>
-        <h1 className="text-3xl font-semibold text-zinc-900">
-          Simulação de valor da estadia
-        </h1>
-      </header>
+    <main className="relative min-h-screen overflow-hidden bg-[#f5eee4] text-[#2f241b]">
+      <div className="pointer-events-none absolute left-[-8rem] top-[-8rem] h-80 w-80 rounded-full bg-[#d5b189]/40 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-[-11rem] right-[-5rem] h-96 w-96 rounded-full bg-[#bd7f6d]/30 blur-3xl" />
 
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-        <form className="grid gap-4" onSubmit={handleSubmit}>
-          <label className="grid gap-2">
-            <span className="text-sm font-medium text-zinc-700">Acomodação</span>
-            <select
-              className="rounded-xl border border-zinc-300 px-3 py-2"
-              value={form.accommodationId}
-              onChange={(event) =>
-                setForm((current) => ({
-                  ...current,
-                  accommodationId: event.target.value as AccommodationId,
-                }))
-              }
-            >
-              {Object.values(ACCOMMODATIONS).map((accommodation) => (
-                <option key={accommodation.id} value={accommodation.id}>
-                  {accommodation.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-2">
-              <span className="text-sm font-medium text-zinc-700">Check-in</span>
-              <input
-                className="rounded-xl border border-zinc-300 px-3 py-2"
-                type="date"
-                value={form.checkIn}
-                onChange={(event) =>
-                  setForm((current) => ({
-                    ...current,
-                    checkIn: event.target.value,
-                  }))
-                }
-              />
-            </label>
-
-            <label className="grid gap-2">
-              <span className="text-sm font-medium text-zinc-700">Check-out</span>
-              <input
-                className="rounded-xl border border-zinc-300 px-3 py-2"
-                type="date"
-                value={form.checkOut}
-                onChange={(event) =>
-                  setForm((current) => ({
-                    ...current,
-                    checkOut: event.target.value,
-                  }))
-                }
-              />
-            </label>
-          </div>
-
-          <label className="grid gap-2">
-            <span className="text-sm font-medium text-zinc-700">Adultos</span>
-            <input
-              className="rounded-xl border border-zinc-300 px-3 py-2"
-              min={1}
-              type="number"
-              value={form.adults}
-              onChange={(event) =>
-                setForm((current) => ({
-                  ...current,
-                  adults: Number(event.target.value),
-                }))
-              }
-            />
-          </label>
-
-          <button
-            className="mt-2 rounded-xl bg-zinc-900 px-4 py-3 font-semibold text-zinc-50 transition-colors hover:bg-zinc-700"
-            disabled={isLoading}
-            type="submit"
-          >
-            {isLoading ? "Calculando..." : "Calcular valor da estadia"}
-          </button>
-        </form>
-      </section>
-
-      {error && (
-        <section className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-700">
-          {error}
-        </section>
-      )}
-
-      {result && (
-        <section className="space-y-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950">
-          <h2 className="text-lg font-semibold">Resumo</h2>
-          <p>Acomodação: {result.accommodationName}</p>
-          <p>Noites: {result.nights}</p>
-          <p>Adultos: {result.adults}</p>
-          <p>Diárias: {formatCurrency(result.nightlySubtotal)}</p>
-          <p>Taxa de limpeza: {formatCurrency(result.cleaningFee)}</p>
-          {result.discountValue > 0 && (
-            <p>Desconto da estadia: -{formatCurrency(result.discountValue)}</p>
-          )}
-          <p className="text-xl font-semibold">
-            Total final: {formatCurrency(result.total)}
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-10 sm:px-8 lg:py-14">
+        <header className="max-w-3xl space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8f7a68]">
+            Hospedin Challenge
           </p>
+          <h1 className="[font-family:var(--font-cormorant)] text-4xl leading-tight font-semibold text-[#261a13] sm:text-5xl">
+            Calculadora de valor da estadia
+          </h1>
+          <p className="text-sm leading-relaxed text-[#675446] sm:text-base">
+            Escolha acomodação, datas e hóspedes para calcular diárias, taxa de
+            limpeza e total final da reserva.
+          </p>
+        </header>
+
+        <section className="grid gap-6 lg:grid-cols-[1.06fr_0.94fr]">
+          <BookingForm
+            values={form}
+            isLoading={isLoading}
+            onChange={setForm}
+            onSubmit={handleSubmit}
+          />
+
+          <div className="grid gap-6">
+            {error && <ErrorAlert message={error} />}
+            <ResultCard result={result} />
+            <TariffRulesCard />
+          </div>
         </section>
-      )}
+      </div>
     </main>
   );
 }

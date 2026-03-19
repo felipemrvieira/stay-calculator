@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { BookingForm, BookingFormValues } from "@/components/BookingForm";
 import { ErrorAlert } from "@/components/ErrorAlert";
 import { ResultCard } from "@/components/ResultCard";
@@ -149,9 +150,17 @@ export default function Home() {
               hospedin stays
             </span>
           </div>
-          <p className="hidden text-sm font-medium text-[#6a6a6a] sm:block">
-            Challenge: calculadora de estadia
-          </p>
+          <nav className="flex items-center gap-3">
+            <Link
+              className="hidden rounded-full border border-[#e8e1f7] bg-[#f6f2ff] px-4 py-2 text-sm font-semibold text-[#7b61b5] transition-colors hover:bg-[#ede6ff] sm:inline-flex"
+              href="/evolucao"
+            >
+              Evolução do projeto
+            </Link>
+            <p className="hidden text-sm font-medium text-[#6a6a6a] lg:block">
+              Challenge: calculadora de estadia
+            </p>
+          </nav>
         </div>
       </header>
 

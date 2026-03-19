@@ -73,6 +73,11 @@ npm run build
 - Desconto (quando aplicável)
 - Total final
 
+## Página de evolução
+
+- Rota: `/evolucao`
+- Conteúdo: roadmap técnico de evolução para produção (API Rails, integração frontend/backend, autenticação, qualidade, observabilidade e deploy).
+
 ## Decisões Técnicas
 
 - **Lógica de cálculo isolada em função dedicada**

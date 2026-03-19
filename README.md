@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stay Calculator
 
-## Getting Started
+Calculadora de estadia desenvolvida para o desafio técnico da Hospedin.
 
-First, run the development server:
+O app permite:
+- selecionar acomodação;
+- escolher check-in e check-out;
+- informar número de adultos;
+- calcular e exibir valor final da reserva.
+
+## Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+
+## Como executar
+
+### Pré-requisitos
+
+- Node.js 20+
+- npm 10+
+
+### Passos
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse: `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Comandos úteis
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Regras Implementadas
 
-To learn more about Next.js, take a look at the following resources:
+### Acomodações
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Suíte Jardim**
+- Diária: `R$ 300`
+- Mínimo: `2` noites
+- Taxa de limpeza: `R$ 80`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Chalé Família**
+- Diária: `R$ 450`
+- Mínimo: `2` noites
+- Taxa de limpeza: `R$ 100`
 
-## Deploy on Vercel
+### Regras de preço
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Sábado e domingo têm acréscimo de `20%` na diária.
+- Estadias com mais de `7` noites têm desconto de `10%` sobre o total calculado (`diárias + taxa de limpeza`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Validações
+
+- Check-out deve ser posterior ao check-in.
+- A estadia deve respeitar o mínimo de noites da acomodação.
+- Campos obrigatórios com feedback visual.
+- Número de adultos deve ser maior ou igual a `1`.
+
+## Resultado exibido ao usuário
+
+- Nome da acomodação
+- Número de noites
+- Valor das diárias
+- Taxa de limpeza
+- Desconto (quando aplicável)
+- Total final
+
+## Decisões Técnicas
+
+- **Lógica de cálculo isolada em função dedicada**
+- `calculateTarifario()` fica em `lib/tarifario.ts` para manter regras de negócio desacopladas da UI.
+
+- **Configuração de acomodação centralizada**
+- Tarifas e parâmetros de cada acomodação ficam no objeto `ACCOMMODATIONS`.
+
+- **UI componentizada**
+- `BookingForm`, `ResultCard`, `ErrorAlert`, `SuccessAlert`, `TariffRulesCard`.
+
+- **Validação em duas camadas**
+- Pré-validação no formulário (feedback imediato de campos) e validação final na função de cálculo.
+
+- **Uso de datas em UTC na regra de cálculo**
+- Evita inconsistências de timezone ao calcular diferença de dias.
+
+## Estrutura do Projeto
+
+```text
+app/
+  globals.css
+  layout.tsx
+  page.tsx
+components/
+  BookingForm.tsx
+  ResultCard.tsx
+  ErrorAlert.tsx
+  SuccessAlert.tsx
+  TariffRulesCard.tsx
+lib/
+  tarifario.ts
+```
+
+## Cenários validados
+
+- Período inválido (check-out <= check-in)
+- Menor que mínimo de noites
+- Cálculo com finais de semana (acréscimo de 20%)
+- Cálculo com mais de 7 noites (desconto de 10%)
+- Troca entre acomodações com valores diferentes
+
+## Qualidade
+
+- `npm run lint` sem erros
+- `npm run build` sem erros

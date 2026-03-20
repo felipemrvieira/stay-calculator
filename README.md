@@ -63,6 +63,7 @@ npm run build
 - A estadia deve respeitar o mínimo de noites da acomodação.
 - Campos obrigatórios com feedback visual.
 - Número de adultos deve ser maior ou igual a `1`.
+- Entrada de datas no padrão BR (`DD/MM/AAAA`) com suporte a calendário nativo.
 
 ## Resultado exibido ao usuário
 
@@ -80,20 +81,21 @@ npm run build
 
 ## Decisões Técnicas
 
-- **Lógica de cálculo isolada em função dedicada**
-- `calculateTarifario()` fica em `lib/tarifario.ts` para manter regras de negócio desacopladas da UI.
+- **Regra de negócio desacoplada da UI**
+- `calculateTarifario()` em `lib/tarifario.ts`.
 
-- **Configuração de acomodação centralizada**
-- Tarifas e parâmetros de cada acomodação ficam no objeto `ACCOMMODATIONS`.
+- **Validação e estado separados**
+- Regras de formulário em `lib/booking-form.ts`.
+- Estado/fluxo da tela no hook `hooks/useStayCalculator.ts`.
 
-- **UI componentizada**
+- **Utilitários de data centralizados**
+- Conversões e parsing em `lib/date-input.ts` (`DD/MM/AAAA` e ISO por compatibilidade).
+
+- **Componente reutilizável de data**
+- `BrDateInput` encapsula máscara BR e abertura do calendário nativo.
+
+- **Componentização simples e legível**
 - `BookingForm`, `ResultCard`, `ErrorAlert`, `SuccessAlert`, `TariffRulesCard`.
-
-- **Validação em duas camadas**
-- Pré-validação no formulário (feedback imediato de campos) e validação final na função de cálculo.
-
-- **Uso de datas em UTC na regra de cálculo**
-- Evita inconsistências de timezone ao calcular diferença de dias.
 
 ## Estrutura do Projeto
 
@@ -102,13 +104,19 @@ app/
   globals.css
   layout.tsx
   page.tsx
+  evolucao/page.tsx
 components/
+  BrDateInput.tsx
   BookingForm.tsx
   ResultCard.tsx
   ErrorAlert.tsx
   SuccessAlert.tsx
   TariffRulesCard.tsx
+hooks/
+  useStayCalculator.ts
 lib/
+  booking-form.ts
+  date-input.ts
   tarifario.ts
 ```
 
@@ -119,6 +127,7 @@ lib/
 - Cálculo com finais de semana (acréscimo de 20%)
 - Cálculo com mais de 7 noites (desconto de 10%)
 - Troca entre acomodações com valores diferentes
+- Preenchimento de datas no padrão BR com seleção via calendário
 
 ## Qualidade
 

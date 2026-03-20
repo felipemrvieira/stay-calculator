@@ -1,23 +1,17 @@
 import { FormEvent } from "react";
+import { BrDateInput } from "@/components/BrDateInput";
+import {
+  BookingFieldErrors,
+  BookingFormValues,
+} from "@/lib/booking-form";
 import { AccommodationId, ACCOMMODATIONS } from "@/lib/tarifario";
-
-export type BookingFormValues = {
-  accommodationId: AccommodationId;
-  checkIn: string;
-  checkOut: string;
-  adults: number;
-};
 
 type BookingFormProps = {
   values: BookingFormValues;
   isLoading: boolean;
   submitDisabled?: boolean;
   nightsPreview: number | null;
-  fieldErrors: {
-    checkIn?: string;
-    checkOut?: string;
-    adults?: string;
-  };
+  fieldErrors: BookingFieldErrors;
   onChange: (nextValues: BookingFormValues) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 };
@@ -78,52 +72,21 @@ export function BookingForm({
         </label>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-1.5">
-            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6a6a6a]">
-              Check-in
-            </span>
-            <input
-              aria-invalid={Boolean(fieldErrors.checkIn)}
-              className={`h-14 rounded-2xl bg-white px-4 text-sm font-medium text-[#222222] outline-none transition-all focus:ring-2 ${
-                fieldErrors.checkIn
-                  ? "border border-[#ff6b6b] focus:border-[#ff6b6b] focus:ring-[#ff6b6b]/20"
-                  : "border border-[#dddddd] focus:border-[#222222] focus:ring-black/10"
-              }`}
-              required
-              type="date"
-              value={values.checkIn}
-              onChange={(event) => updateField("checkIn", event.target.value)}
-            />
-            {fieldErrors.checkIn && (
-              <span className="text-xs font-medium text-[#c13515]">
-                {fieldErrors.checkIn}
-              </span>
-            )}
-          </label>
-
-          <label className="grid gap-1.5">
-            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6a6a6a]">
-              Check-out
-            </span>
-            <input
-              aria-invalid={Boolean(fieldErrors.checkOut)}
-              className={`h-14 rounded-2xl bg-white px-4 text-sm font-medium text-[#222222] outline-none transition-all focus:ring-2 ${
-                fieldErrors.checkOut
-                  ? "border border-[#ff6b6b] focus:border-[#ff6b6b] focus:ring-[#ff6b6b]/20"
-                  : "border border-[#dddddd] focus:border-[#222222] focus:ring-black/10"
-              }`}
-              min={values.checkIn || undefined}
-              required
-              type="date"
-              value={values.checkOut}
-              onChange={(event) => updateField("checkOut", event.target.value)}
-            />
-            {fieldErrors.checkOut && (
-              <span className="text-xs font-medium text-[#c13515]">
-                {fieldErrors.checkOut}
-              </span>
-            )}
-          </label>
+          <BrDateInput
+            error={fieldErrors.checkIn}
+            label="Check-in"
+            pickerAriaLabel="Abrir calendário de check-in"
+            value={values.checkIn}
+            onChange={(nextValue) => updateField("checkIn", nextValue)}
+          />
+          <BrDateInput
+            error={fieldErrors.checkOut}
+            label="Check-out"
+            minValue={values.checkIn}
+            pickerAriaLabel="Abrir calendário de check-out"
+            value={values.checkOut}
+            onChange={(nextValue) => updateField("checkOut", nextValue)}
+          />
         </div>
 
         <label className="grid gap-1.5">
@@ -164,7 +127,7 @@ export function BookingForm({
 
         <p className="rounded-xl bg-[#f7f7f7] px-3 py-2 text-xs font-medium text-[#595959]">
           {nightsPreview === null
-            ? "Selecione check-in e check-out para visualizar a duração da estadia."
+            ? "Informe check-in e check-out (DD/MM/AAAA) para visualizar a duração da estadia."
             : `Prévia: ${nightsPreview} noite(s) selecionada(s).`}
         </p>
       </form>

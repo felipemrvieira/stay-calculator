@@ -1,4 +1,4 @@
-const MS_IN_DAY = 1000 * 60 * 60 * 24;
+import { getNightsBetween, MS_IN_DAY, parseDateInput } from "@/lib/date-input";
 
 export type AccommodationId = "suite-jardim" | "chale-familia";
 
@@ -61,25 +61,6 @@ export type CalculateTarifarioResult =
   | { ok: true; data: CalculateTarifarioData }
   | { ok: false; error: CalculateTarifarioError };
 
-function parseDateOnly(dateValue: string): Date | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
-    return null;
-  }
-
-  const [year, month, day] = dateValue.split("-").map(Number);
-  const parsedDate = new Date(Date.UTC(year, month - 1, day));
-
-  if (
-    parsedDate.getUTCFullYear() !== year ||
-    parsedDate.getUTCMonth() !== month - 1 ||
-    parsedDate.getUTCDate() !== day
-  ) {
-    return null;
-  }
-
-  return parsedDate;
-}
-
 function toMoney(value: number): number {
   return Number(value.toFixed(2));
 }
@@ -117,23 +98,20 @@ export function calculateTarifario({
     };
   }
 
-  const checkInDate = parseDateOnly(checkIn);
-  const checkOutDate = parseDateOnly(checkOut);
+  const checkInDate = parseDateInput(checkIn);
+  const checkOutDate = parseDateInput(checkOut);
 
   if (!checkInDate || !checkOutDate) {
     return {
       ok: false,
       error: {
         code: "INVALID_DATE",
-        message:
-          "Datas inválidas. Preencha check-in e check-out no formato correto.",
+        message: "Datas inválidas. Use o formato DD/MM/AAAA.",
       },
     };
   }
 
-  const nights = Math.floor(
-    (checkOutDate.getTime() - checkInDate.getTime()) / MS_IN_DAY,
-  );
+  const nights = getNightsBetween(checkInDate, checkOutDate);
 
   if (nights <= 0) {
     return {
